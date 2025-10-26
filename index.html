@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مترجم نصوص احترافي</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 20px;
+    min-height: 100vh;
+  }
+  .translator {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 600px;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+  }
+  textarea {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    margin-bottom: 15px;
+  }
+  select {
+    padding: 10px;
+    font-size: 16px;
+    margin-right: 10px;
+    margin-bottom: 15px;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #007BFF;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #0056b3;
+  }
+  #result {
+    margin-top: 20px;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 60px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+
+<div class="translator">
+  <h1>مترجم نصوص</h1>
+  <textarea id="text" rows="5" placeholder="أدخل النص هنا..."></textarea><br>
+  
+  <select id="source">
+    <option value="ar">العربية</option>
+    <option value="en">الإنجليزية</option>
+    <option value="fr">الفرنسية</option>
+    <option value="es">الإسبانية</option>
+  </select>
+  
+  <select id="target">
+    <option value="en">الإنجليزية</option>
+    <option value="ar">العربية</option>
+    <option value="fr">الفرنسية</option>
+    <option value="es">الإسبانية</option>
+  </select>
+  
+  <button id="translateBtn">ترجم</button>
+  
+  <div id="result"></div>
+</div>
+
+<script>
+document.getElementById('translateBtn').addEventListener('click', () => {
+    const text = encodeURIComponent(document.getElementById('text').value);
+    const source = document.getElementById('source').value;
+    const target = document.getElementById('target').value;
+    
+    if(!text) return alert("من فضلك أدخل نص للترجمة");
+
+    document.getElementById('result').innerText = "جاري الترجمة...";
+
+    fetch(`https://api.mymemory.translated.net/get?q=${text}&langpair=${source}|${target}`)
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('result').innerText = data.responseData.translatedText;
+    })
+    .catch(err => {
+        console.error(err);
+        document.getElementById('result').innerText = "حدث خطأ أثناء الترجمة.";
+    });
+});
+</script>
+
+</body>
+</html>
